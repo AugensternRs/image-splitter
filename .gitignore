@@ -1,0 +1,29 @@
+# 构建产物
+ImageSplit.app/
+ImageSplit.dmg
+dist/
+build/
+winbuild/dist/
+*.spec
+
+# Python
+__pycache__/
+*.pyc
+.venv*/
+.venv-dnd/
+.venv-mac/
+
+# 工具与临时目录
+.tools/
+.pi-cache/
+.pkgenv/
+.DS_Store
+
+# 与项目无关的个人文件
+qwen4-local-deploy.md
+
+# 构建记录（机器相关）
+winbuild/BUILD_OK.txt
+winbuild/BUILD_FAILED.txt
+winbuild/build_log.txt
+winbuild/smoke.txt

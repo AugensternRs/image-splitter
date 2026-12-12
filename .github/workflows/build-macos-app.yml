@@ -1,0 +1,48 @@
+name: build-macos-app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "image_splitter_gui.py"
+      - "app.icns"
+      - "build_mac.sh"
+      - ".github/workflows/build-macos-app.yml"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install pillow pyinstaller tkinterdnd2
+
+      - name: 打包 .app
+        run: |
+          pyinstaller --noconfirm --clean --windowed --onedir \
+            --name ImageSplit --icon "$PWD/app.icns" \
+            --osx-bundle-identifier com.ronin.imagesplit \
+            --collect-all tkinterdnd2 \
+            --workpath build --distpath dist --specpath build \
+            image_splitter_gui.py
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.0" dist/ImageSplit.app/Contents/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 图片无损分割" dist/ImageSplit.app/Contents/Info.plist || true
+          codesign --force --deep --sign - dist/ImageSplit.app
+
+      - name: 导出 zip
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent dist/ImageSplit.app ImageSplit-macos-arm64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ImageSplit-macos
+          path: ImageSplit-macos-arm64.zip
+          if-no-files-found: error
