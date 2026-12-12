@@ -49,7 +49,7 @@ echo [2/3] 开始打包（首次约 1-3 分钟，请勿关闭窗口）...
 if not exist "build" mkdir "build"
 if not exist "dist" mkdir "dist"
 set "ICON_ARG="
-if exist "app.ico" set "ICON_ARG=--icon app.ico"
+if exist "app.ico" set ICON_ARG=--icon "%CD%\app.ico"
 
 %PY% -m PyInstaller --noconfirm --clean --onefile --windowed ^
     --name ImageSplit %ICON_ARG% ^

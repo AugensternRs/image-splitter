@@ -24,7 +24,8 @@
 关键参数：`--windowed --onedir --icon app.icns --osx-bundle-identifier com.ronin.imagesplit --collect-all tkinterdnd2`，
 打包后再用 PlistBuddy 写入版本号/显示名，最后 `codesign --force --deep -s -` 做 ad-hoc 签名。
 
-> 注意：`--icon` 要用**绝对路径**，否则 PyInstaller 会按 spec 目录解析而报「图标不存在」。
+> 注意：`--icon` 要用**绝对路径**，否则 PyInstaller 会按 `--specpath` 目录解析而报「图标不存在」。
+> 这个问题在三个地方都踩过：Windows 的 `build_exe.bat`、`winbuild/build.ps1`（已用 `$Icon` 绝对路径）、GitHub Actions 的 Windows 工作流（已改为 `"$PWD/app.ico"`）。
 
 ## Windows 版
 
