@@ -1,5 +1,9 @@
 # 图片无损分割（ImageSplit）
 
+[![build-windows-exe](https://github.com/AugensternRs/image-splitter/actions/workflows/build-windows-exe.yml/badge.svg)](https://github.com/AugensternRs/image-splitter/actions/workflows/build-windows-exe.yml)
+[![build-macos-app](https://github.com/AugensternRs/image-splitter/actions/workflows/build-macos-app.yml/badge.svg)](https://github.com/AugensternRs/image-splitter/actions/workflows/build-macos-app.yml)
+[![Release](https://img.shields.io/github/v/release/AugensternRs/image-splitter)](https://github.com/AugensternRs/image-splitter/releases/latest)
+
 一个跨平台的图片切分小工具：把一张图按 **等分 / 九宫格 / 自定义比例 / 自定义位置** 切成多块，全程像素级裁剪——不缩放、不重采样，拼回去与原图逐像素一致。输出支持无损 PNG（不压缩）与质量 100% 的 JPEG。
 
 - **Windows**：单文件 `ImageSplit.exe`，双击即用，无需安装 Python
